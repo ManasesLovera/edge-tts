@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edge TTS Voice Directory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="header-inner">
+        <h1>Edge TTS Voice Directory</h1>
+        <p class="lead">
+          Listen to every neural voice available in <code>edge-tts</code>. Each sample speaks a localized introduction in the voice's own language.
+        </p>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="controls" aria-label="Filter voices">
+        <form id="filter-form" class="filter-grid" autocomplete="off">
+          <div class="field field-search">
+            <label for="search-input">Search</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Name, locale, language, or spoken phrase"
+            >
+          </div>
+
+          <div class="field">
+            <label for="language-select">Language</label>
+            <select id="language-select">
+              <option value="">All languages</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="locale-select">Locale</label>
+            <select id="locale-select">
+              <option value="">All locales</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gender-select">Gender</label>
+            <select id="gender-select">
+              <option value="">All genders</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="personality-select">Style</label>
+            <select id="personality-select">
+              <option value="">All styles</option>
+            </select>
+          </div>
+
+          <div class="field field-actions">
+            <label class="checkbox-label" for="multilingual-only">
+              <input id="multilingual-only" type="checkbox">
+              <span>Multilingual only</span>
+            </label>
+            <button id="reset-filters" type="button" class="secondary-btn">Reset</button>
+          </div>
+        </form>
+
+        <div class="status-bar">
+          <p id="results-count" class="results-count" aria-live="polite">Loading voices…</p>
+          <div class="playback-options">
+            <label class="checkbox-label" for="auto-advance">
+              <input id="auto-advance" type="checkbox">
+              <span>Auto-advance</span>
+            </label>
+            <button id="play-first" type="button" class="primary-btn">Play first match</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <p id="error-message"></p>
+        <button id="dismiss-error" type="button" class="secondary-btn">Dismiss</button>
+      </div>
+
+      <section class="catalog" aria-label="Voice list">
+        <div id="table-wrap" class="table-wrap">
+          <table class="voice-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-play"><span class="sr-only">Play</span></th>
+                <th scope="col" class="col-voice">Voice</th>
+                <th scope="col" class="col-locale">Language &amp; Locale</th>
+                <th scope="col" class="col-meta">Profile</th>
+                <th scope="col" class="col-text">Spoken text</th>
+              </tr>
+            </thead>
+            <tbody id="voice-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h2>No matching voices</h2>
+          <p>Try clearing the search query or widening the language, locale, or gender filters.</p>
+          <button id="empty-reset" type="button" class="primary-btn">Reset all filters</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Generated locally with <code>edge-tts</code>. Plain HTML, CSS, and vanilla JavaScript.</p>
+    </footer>
+  </div>
+
+  <aside id="player-bar" class="player-bar" aria-label="Audio player" hidden>
+    <div class="player-inner">
+      <div class="player-meta">
+        <div class="player-title-row">
+          <strong id="player-name"></strong>
+          <code id="player-short-name"></code>
+          <span id="player-locale" class="player-locale"></span>
+        </div>
+        <p id="player-phrase" class="player-phrase" dir="auto"></p>
+      </div>
+
+      <div class="player-controls">
+        <button id="prev-btn" type="button" class="secondary-btn" aria-label="Previous voice">Prev</button>
+        <audio id="audio-el" controls preload="none"></audio>
+        <button id="next-btn" type="button" class="secondary-btn" aria-label="Next voice">Next</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="voices-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
